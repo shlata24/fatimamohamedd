@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد وفاطمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--w:#6d1a36;--d:#4a0f24;--c:#fffaf8;--r:#f3dde2;--g:#b8894a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c);color:var(--d);font:20px/1.9 Amiri,serif;text-align:center;overflow-x:hidden}
+h1,h2,.q{font-family:'Aref Ruqaa',Amiri,serif;line-height:1.5}
+h1{font-size:clamp(2.6rem,11vw,5rem)}
+h2{font-size:2rem;color:var(--w);margin-bottom:12px}
+section{padding:48px 18px;max-width:700px;margin:auto}
+.dark{background:var(--w);color:var(--c);max-width:none}
+.dark h2{color:var(--c)}
+.dark>*{max-width:660px;margin-inline:auto}
+button{font:700 1.05rem Amiri,serif;border:1px solid var(--w);background:var(--c);color:var(--w);border-radius:40px;padding:8px 22px;cursor:pointer;margin:5px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--g)}
+#cover{position:fixed;inset:0;background:var(--d);color:var(--c);z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1s;padding:20px}
+#cover.open{transform:translateY(-100%)}
+#seal{font-size:3rem;width:120px;height:120px;border-radius:50%;animation:beat 1.4s infinite;margin-top:25px}
+@keyframes beat{15%{transform:scale(1.13)}30%{transform:scale(1)}}
+.nums{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.nums div{border:1px solid var(--g);border-radius:50% 50% 12px 12px;min-width:72px;padding:14px 4px 6px}
+.nums b{display:block;font-size:1.8rem}
+.msg{min-height:110px;margin-top:14px;font-size:1.35rem}
+svg{width:100%;max-height:480px;background:var(--r);border-radius:20px}
+svg text{font:700 17px Amiri,serif;fill:var(--d)}
+.fl{font-size:2.6rem;border:0;background:none;padding:4px 8px;transition:transform .4s}
+.fl.on{transform:rotate(25deg) scale(1.3)}
+#meter{height:16px;border:1px solid var(--c);border-radius:20px;overflow:hidden;margin-block:12px}
+#fill{height:100%;width:0;background:var(--r)}
+.fall{position:fixed;pointer-events:none;z-index:10;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(70vh) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#seal{animation:none}.fall{display:none}}
+nav{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--r);padding:6px}
+nav button[aria-current]{background:var(--w);color:var(--c)}
+[hidden]{display:none!important}
+input,select{font:1.05rem Amiri,serif;width:100%;padding:8px 12px;margin:4px 0 14px;border:1px solid var(--w);border-radius:12px;background:#fff;color:var(--d)}
+label{display:block;text-align:right}
+#card{white-space:pre-line;background:var(--w);color:var(--c);border:6px double var(--g);border-radius:120px 120px 16px 16px;padding:42px 18px 24px;margin:18px 0}
+</style>
+</head>
+<body>
+<div id="cover">
+<p>رسالة مقفولة بالورد، ما يفتحها إلا أصحاب القلب</p>
+<h1>محمد وفاطمة</h1>
+<button id="seal" aria-label="افتح الرسالة">❤️</button>
+<p>اضغطوا على القلب</p>
+</div>
+
+<nav><button id="t1" aria-current="page">حكايتنا 🌹</button><button id="t2">ابعت دعوة 💌</button></nav>
+<main id="home">
+<section>
+<h1>محمد وفاطمة</h1>
+<p class="q">من البصرة للأحساء، قلبين وبينهم نخل وشوق ودعوة استجابت</p>
+<h2 style="margin-top:30px">باقي على ليلة العمر</h2>
+<div class="nums" id="count" aria-live="off"></div>
+<p id="since"></p>
+</section>
+
+<section class="dark">
+<h2>حكايتنا في ثلاث تواريخ</h2>
+<p>اضغطوا على كل تاريخ</p>
+<button data-s="0">١٦ فبراير ٢٠٢٦، أول معرفة</button>
+<button data-s="1">١١ يونيو ٢٠٢٦، الخطوبة</button>
+<button data-s="2">١٣ مارس ٢٠٢٧، الفرح</button>
+<p class="msg q" id="story" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>المسافة اللي غلبها الحب</h2>
+<svg viewBox="0 0 450 470" role="img" aria-label="خريطة تقريبية بين البصرة والأحساء">
+<path fill="#c9dde2" d="M225 138L200 165 220 220 260 281 310 336 305 380 340 429 380 363 365 451 450 462 450 303 375 253 335 182 300 132 250 121Z"/>
+<text x="95" y="70">العراق</text><text x="100" y="330">السعودية</text><text x="375" y="340">الخليج</text><text x="380" y="130">إيران</text>
+<path id="route" d="M189 109Q110 260 280 392" fill="none" stroke="#6d1a36" stroke-width="3" stroke-dasharray="7 7"/>
+<circle cx="189" cy="109" r="8" fill="#6d1a36"/><circle cx="280" cy="392" r="8" fill="#6d1a36"/>
+<text x="189" y="92" text-anchor="middle">البصرة 👰 فاطمة</text><text x="280" y="425" text-anchor="middle">الأحساء 🤵 محمد</text>
+<text id="heart" x="280" y="392" text-anchor="middle" style="font-size:32px">💌</text>
+</svg>
+<button id="go">ابعت قلب محمد للبصرة</button>
+<button id="back">رجّع قلب فاطمة للأحساء</button>
+<p class="msg" id="trip">حوالي ٦٠٠ كيلو على الخريطة، وولا شبر بين القلبين.</p>
+</section>
+
+<section class="dark">
+<h2>بستان الغرام</h2>
+<p>كل وردة مخبية كلمة. اقطفوها واحدة واحدة</p>
+<div id="garden"></div>
+<p class="msg q" id="love" aria-live="polite"></p>
+<p id="picked"></p>
+</section>
+
+<section>
+<h2>من قلبه لقلبها</h2>
+<button data-l="him">رسالة محمد لفاطمة</button>
+<button data-l="her">رسالة فاطمة لمحمد</button>
+<p class="msg" id="letter" aria-live="polite"></p>
+</section>
+
+<section class="dark">
+<h2>قد إيه بتحبوا بعض؟</h2>
+<p>اضغطوا على الزر مرة ورا مرة لحد ما العداد يستسلم</p>
+<div id="meter"><div id="fill"></div></div>
+<button id="more">أحبك أكثر ❤️</button>
+<p class="msg q" id="level" aria-live="polite"></p>
+</section>
+
+<section>
+<h2>وعد الليلة الكبيرة</h2>
+<p>يا رب اجعل ١٣ مارس بداية عمر كله سكينة ومودة ورحمة، وبيت ما ينطفي فيه ضحك.</p>
+<button id="vow">نعم، أختارك كل يوم 💍</button>
+<p class="msg q" id="vowed" aria-live="polite"></p>
+</section>
+
+</main>
+<main id="invite" hidden><section>
+<h2>دعوة الفرح</h2>
+<label>اسم العريس<input id="groom" value="محمد"></label>
+<label>اسم المدعو<input id="guest" placeholder="مثلا: أبو علي والعائلة"></label>
+<label>كود الدولة<select id="code"><option value="964">العراق +964</option><option value="966">السعودية +966</option><option value="">دولة تانية (اكتب الرقم كامل بالكود)</option></select></label>
+<label>رقم الواتساب<input id="phone" type="tel" dir="ltr" placeholder="0770 123 4567"></label>
+<label>مكان الفرح والساعة (اختياري)<input id="place" placeholder="قاعة ... ، الساعة ٨ مساءً"></label>
+<div id="card" aria-live="polite"></div>
+<button id="send">ابعت رسالة للرقم</button>
+<button id="pic">ابعت الدعوة كصورة 🖼️</button>
+<p id="err" role="alert"></p>
+</section></main>
+<script>
+const $=s=>document.querySelector(s),ar=n=>n.toLocaleString('ar-EG');
+function rain(n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='fall';e.textContent=['🌹','🌸','❤️','🤍'][i%4];e.style.cssText=`left:${Math.random()*92}vw;top:${Math.random()*25}vh;font-size:${18+Math.random()*22}px;animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4000)}}
+$('#seal').onclick=()=>{$('#cover').classList.add('open');rain(40);setTimeout(()=>$('#cover').hidden=true,1100)};
+function tick(){const now=new Date(),wed=new Date(2027,2,13);let s=Math.max(0,Math.floor((wed-now)/1000));
+$('#count').innerHTML=s?[[s/86400,'يوم'],[s/3600%24,'ساعة'],[s/60%60,'دقيقة'],[s%60,'ثانية']].map(x=>`<div><b>${ar(Math.floor(x[0]))}</b>${x[1]}</div>`).join(''):'<h2>مبروك! بقيتوا بيت واحد 🎉</h2>';
+$('#since').textContent='وصار لقلوبكم '+ar(Math.floor((now-new Date(2026,1,16))/864e5))+' يوم من أول معرفة، وكل يوم أحلى من اللي قبله'}
+tick();setInterval(tick,1000);
+const story=['يوم عادي في التقويم، صار عيد. كلمة، فسلام، فسؤال "شلونچ؟"، وبعدها ما عاد القلب يعرف يرجع مثل أول.','بعد ١١٥ يوم من أول معرفة، قالها القلب بصوت عالي: أبيچ العمر كله. ولبست الفرحة خاتم.','بعد ٢٧٥ يوم من الخطوبة، تخلص المسافة، وتصير "تصبحين على خير" من الوسادة اللي جنبه.'];
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{$('#story').textContent=story[b.dataset.s];rain(8)});
+function fly(rev){const p=$('#route'),L=p.getTotalLength(),t0=performance.now();(function step(t){let k=Math.min(1,Math.max(0,(t-t0)/2500)),q=p.getPointAtLength((rev?k:1-k)*L);$('#heart').setAttribute('x',q.x);$('#heart').setAttribute('y',q.y);if(k<1)requestAnimationFrame(step);else{$('#trip').textContent=rev?'وصل قلب فاطمة الأحساء، ونخلها كله مال يسلّم عليها.':'وصل قلب محمد البصرة، وشط العرب كله عرف إنه جاي علشانچ.';rain(14)}})(t0)}
+$('#go').onclick=()=>fly(false);$('#back').onclick=()=>fly(true);
+const words=['فاطمة، لو البصرة أم النخل، فأنتِ أحلى تمرها وأغلى ما فيها.','محمد، أنت مو بس حبيبي، أنت الأمان اللي كنت أدعي بيه.','أحبك قد رمل الأحساء، ولو عدّيته حبّة حبّة ما خلصت.','صوتچ الصبح أحلى من القهوة، وأنا مدمن الاثنين، بس القهوة أقدر أتركها.','يا بعد روحي، كل الطرق بعيدة إلا الطريق اللي يوصلني إلك.','لو خيّروني بين الدنيا وضحكتچ، قلت: وش الدنيا بدونها؟','قلبي كان بيت فاضي، دخلتِ ونوّرتي كل غرفة وغيّرتي الأقفال.','أنت دعوتي بنص الليل، وأنت استجابتها بنص النهار.','أغار عليچ من النسمة إذا مرّت على خدچ قبل ما أسلّم.','وياك حتى السكوت يسولف، وحتى الانتظار له طعم.','لو العمر يتعاد ألف مرة، أدوّر عليچ من أول يوم وما أنتظر فبراير.','تعال نكبر سوا، وتظل تناديني "حبيبتي" وإحنا شعرنا أبيض.'];
+let seen=new Set;
+words.forEach((w,i)=>{const b=document.createElement('button');b.className='fl';b.textContent=i%3?'🌹':'🌷';b.setAttribute('aria-label','وردة '+(i+1));b.onclick=()=>{b.classList.add('on');seen.add(i);$('#love').textContent=w;$('#picked').textContent=seen.size<12?`قطفتوا ${ar(seen.size)} من ${ar(12)}`:'خلص البستان، بس الحب ما يخلص 🤍';rain(seen.size<12?5:45)};$('#garden').append(b)});
+const letters={him:'فاطمتي، قبلچ كنت أحسب الأيام، ومعچ صرت أحسب اللحظات. أوعدچ أكون لچ السند إذا تعبتي، والضحكة إذا ضاق خاطرچ، والبيت إذا اشتقتي لأهلچ. ما أوعدچ بدنيا بلا تعب، أوعدچ إنچ ما تتعبين فيها وحدچ. محبچ للأبد، محمد.',her:'محمدي، تركت لك قلبي من أول ما اطمأنّ لك، ولا أريده يرجع. أوعدك أكون ضحكتك آخر النهار، ودعوتك قبل ما تطلع، وسترك وعزوتك. بين البصرة والأحساء اخترتك، ولو بين كل مدن الأرض أختارك أنت. حبيبتك، فاطمة.'};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{$('#letter').textContent=letters[b.dataset.l];rain(10)});
+let n=0;const lv=['بس كذا؟ كمّلوا!','أكثر من تمر البصرة والأحساء سوا','الخليج صار أصغر من شوقكم','القمر يسأل: ممكن أتعلم منكم؟','العداد استسلم! حبكم ما ينقاس ♾️'];
+$('#more').onclick=()=>{n=Math.min(15,n+1);$('#fill').style.width=n/15*100+'%';$('#level').textContent=lv[Math.min(4,Math.floor(n/3.5))];rain(n==15?60:3)};
+$('#vow').onclick=()=>{$('#vowed').textContent='بارك الله لكما وبارك عليكما وجمع بينكما في خير 🤲💐';rain(90)};
+
+const latin=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const groom=()=>$('#groom').value.trim()||'محمد';
+function text(){const g=$('#guest').value.trim()||'...',pl=$('#place').value.trim();
+return `💐 دعوة فرح 💐\n\nإلى الغالي/ة: ${g}\n\nبكل الحب والفرح ندعوكم لحضور فرح\n🤵 ${groom()} و 👰 F\n\n📅 يوم السبت ١٣ مارس ٢٠٢٧`+(pl?`\n📍 ${pl}`:'')+`\n\nحضوركم يكمّل فرحتنا، ودعواتكم أحلى هدية 🤍`}
+const draw=()=>$('#card').textContent=text();
+['#groom','#guest','#place'].forEach(i=>$(i).addEventListener('input',draw));draw();
+$('#send').onclick=()=>{let n=latin($('#phone').value).trim(),full=/^(\+|00)/.test(n),c=$('#code').value;n=n.replace(/\D/g,'').replace(/^00/,'');
+if(!full&&c){n=n.replace(/^0+/,'');if(!n.startsWith(c))n=c+n}
+if(!$('#guest').value.trim()){$('#err').textContent='اكتب اسم المدعو الأول';return}
+if(n.length<10||n.length>15||n.startsWith('0')){$('#err').textContent='راجع الرقم وكود الدولة';return}
+$('#err').textContent='';window.open(`https://wa.me/${n}?text=${encodeURIComponent(text())}`,'_blank')};
+function picture(){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+x.fillStyle='#6d1a36';x.fillRect(0,0,1080,1350);x.strokeStyle='#b8894a';
+for(const m of[40,62]){x.lineWidth=4;x.strokeRect(m,m,1080-2*m,1350-2*m)}
+x.fillStyle='#fffaf8';x.textAlign='center';x.direction='rtl';
+const line=(t,y,s)=>{x.font=`700 ${s}px "Aref Ruqaa", Amiri, serif`;x.fillText(t,540,y,900)};
+line('🌹 دعوة فرح 🌹',220,90);line('إلى الغالي/ة',350,44);line($('#guest').value.trim(),440,64);
+line('بكل الحب ندعوكم لحضور فرح',570,48);line(groom()+' و F',720,120);
+line('يوم السبت ١٣ مارس ٢٠٢٧',870,54);line($('#place').value.trim(),970,46);
+line('حضوركم يكمّل فرحتنا 🤍',1180,50);return c}
+$('#pic').onclick=async()=>{if(!$('#guest').value.trim()){$('#err').textContent='اكتب اسم المدعو الأول';return}
+await document.fonts.load('700 60px "Aref Ruqaa"','دعوة').catch(()=>{});
+picture().toBlob(async b=>{const f=new File([b],'invitation.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();$('#err').textContent='الصورة اتحفظت، ابعتها من الواتساب كصورة'})};
+function show(v){$('#home').hidden=v;$('#invite').hidden=!v;$(v?'#t2':'#t1').setAttribute('aria-current','page');$(v?'#t1':'#t2').removeAttribute('aria-current');scrollTo(0,0)}
+$('#t1').onclick=()=>show(false);$('#t2').onclick=()=>show(true);
+</script>
+</body>
+</html>
